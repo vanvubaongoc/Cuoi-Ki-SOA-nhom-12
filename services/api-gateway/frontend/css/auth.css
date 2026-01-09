@@ -193,12 +193,6 @@
   text-decoration: none;
 }
 
-<<<<<<< HEAD
-.toast,
-.toast-container {
-  display: none !important;
-}
-=======
 /* ✅ Toast */
 .toast-container {
   position: fixed;
@@ -225,4 +219,3 @@
 .toast.success { background: rgba(16, 185, 129, 0.92); }
 .toast.error   { background: rgba(239, 68, 68, 0.92); }
 .toast.info    { background: rgba(59, 130, 246, 0.92); }
->>>>>>> 88ea35c (update)

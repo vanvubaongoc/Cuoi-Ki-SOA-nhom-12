@@ -171,86 +171,9 @@ const customerAPI = {
 };
 
 const roomAPI = {
-<<<<<<< HEAD
-    getRoomTypes: async () => {
-        return apiRequest(`${API_CONFIG.ROOM}/room-types`);
-    },
-    
-    createRoomType: async (roomTypeData) => {
-        return apiRequest(`${API_CONFIG.ROOM}/room-types`, {
-            method: 'POST',
-            body: JSON.stringify(roomTypeData)
-        });
-    },
-    
-    updateRoomType: async (id, roomTypeData) => {
-        return apiRequest(`${API_CONFIG.ROOM}/room-types/${id}`, {
-            method: 'PUT',
-            body: JSON.stringify(roomTypeData)
-        });
-    },
-    
-    getRooms: async (filters = {}) => {
-        const params = new URLSearchParams(filters).toString();
-        // API_CONFIG.ROOM is already /api/rooms, so just add query params
-        return apiRequest(`${API_CONFIG.ROOM}${params ? '?' + params : ''}`);
-    },
-    
-    getRoomById: async (id) => {
-        // API_CONFIG.ROOM is already /api/rooms, so just add /{id}
-        return apiRequest(`${API_CONFIG.ROOM}/${id}`);
-    },
-    
-    createRoom: async (roomData) => {
-        // API_CONFIG.ROOM is already /api/rooms, endpoint is /api/rooms (POST)
-        return apiRequest(`${API_CONFIG.ROOM}`, {
-            method: 'POST',
-            body: JSON.stringify(roomData)
-        });
-    },
-    
-    updateRoom: async (id, roomData) => {
-        // API_CONFIG.ROOM is already /api/rooms, so just add /{id}
-        return apiRequest(`${API_CONFIG.ROOM}/${id}`, {
-            method: 'PUT',
-            body: JSON.stringify(roomData)
-        });
-    },
-    
-    deleteRoom: async (id) => {
-        return apiRequest(`${API_CONFIG.ROOM}/${id}`, {
-            method: 'DELETE'
-        });
-    },
-    
-    updateRoomStatus: async (id, newStatus) => {
-        return apiRequest(`${API_CONFIG.ROOM}/${id}/status`, {
-            method: 'PUT',
-            body: JSON.stringify({ new_status: newStatus })
-        });
-    },
-    
-    getAvailableRooms: async (checkIn, checkOut, roomTypeId = null) => {
-        const params = new URLSearchParams({
-            check_in: checkIn,
-            check_out: checkOut
-        });
-        if (roomTypeId) {
-            params.append('room_type_id', roomTypeId);
-        }
-        return apiRequest(`${API_CONFIG.ROOM}/available?${params.toString()}`);
-    },
-    
-    checkRoomAvailability: async (roomId, checkIn, checkOut) => {
-        const params = new URLSearchParams({
-            check_in: checkIn,
-            check_out: checkOut
-        });
-        return apiRequest(`${API_CONFIG.ROOM}/${roomId}/availability?${params.toString()}`);
-    }
-=======
   getRoomTypes: async () => apiRequest(`${API_CONFIG.ROOM}/room-types`),
   createRoomType: async (roomTypeData) => apiRequest(`${API_CONFIG.ROOM}/room-types`, { method: 'POST', body: JSON.stringify(roomTypeData) }),
+  updateRoomType: async (id, roomTypeData) => apiRequest(`${API_CONFIG.ROOM}/room-types/${id}`, { method: 'PUT', body: JSON.stringify(roomTypeData) }),
   getRooms: async (filters = {}) => {
     const params = new URLSearchParams(filters).toString();
     return apiRequest(`${API_CONFIG.ROOM}${params ? '?' + params : ''}`);
@@ -269,7 +192,6 @@ const roomAPI = {
     const params = new URLSearchParams({ check_in: checkIn, check_out: checkOut });
     return apiRequest(`${API_CONFIG.ROOM}/${roomId}/availability?${params.toString()}`);
   }
->>>>>>> 88ea35c (update)
 };
 
 const bookingAPI = {
@@ -348,9 +270,6 @@ const reportAPI = {
   getDashboard: async () => apiRequest(`${API_CONFIG.REPORT}/dashboard`)
 };
 
-<<<<<<< HEAD
-
-=======
 // -----------------------------
 // ✅ IMPORTANT: expose to window
 // -----------------------------
@@ -375,4 +294,3 @@ console.log("[api.js] APIs ready:", {
   register: typeof window.authAPI?.register,
   login: typeof window.authAPI?.login
 });
->>>>>>> 88ea35c (update)

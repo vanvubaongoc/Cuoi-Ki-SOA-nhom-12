@@ -204,13 +204,8 @@ function getStatusBadge(status) {
         'failed': { class: 'status-failed', text: 'Failed', icon: 'fa-times-circle' },
         'refunded': { class: 'status-refunded', text: 'Refunded', icon: 'fa-undo' }
     };
-<<<<<<< HEAD
-    
-    const statusInfo = statusMap[normalizedStatus] || { class: 'status-default', text: status, icon: 'fa-circle' };
-=======
 
-    const statusInfo = statusMap[status] || { class: 'status-default', text: status, icon: 'fa-circle' };
->>>>>>> 88ea35c (update)
+    const statusInfo = statusMap[normalizedStatus] || { class: 'status-default', text: status, icon: 'fa-circle' };
     return `<span class="status-badge ${statusInfo.class}">
         <i class="fas ${statusInfo.icon}"></i> ${statusInfo.text}
     </span>`;
@@ -244,8 +239,4 @@ window.confirmAction = confirmAction;
 window.formatDate = formatDate;
 window.formatCurrency = formatCurrency;
 window.getStatusBadge = getStatusBadge;
-<<<<<<< HEAD
 window.loadAdminLayout = loadAdminLayout;
-
-=======
->>>>>>> 88ea35c (update)
